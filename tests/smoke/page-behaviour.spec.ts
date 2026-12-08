@@ -22,7 +22,8 @@ const PAGES: PageBehaviour[] = [
 async function scrollToBottom(page: Page) {
   await page.evaluate(async () => {
     const root = document.documentElement;
-    const step = Math.round(window.innerHeight * 0.5);
+    // Steps overlap by a fifth of the viewport, well over the reveal observer's bottom margin.
+    const step = Math.round(window.innerHeight * 0.8);
     const settle = () =>
       new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 30))));
     // The pages scroll smoothly; an animated scrollTo never lands before the next step, so the
@@ -41,6 +42,9 @@ async function scrollToBottom(page: Page) {
 
 for (const { path, reveal, progressBar } of PAGES) {
   test(`${path} reveals its sections once they scroll into view`, async ({ page }) => {
+    // WebKit on the Linux runners paints the home page about eight times slower than Chromium,
+    // so walking it takes most of the default budget; the walk grows with every section added.
+    test.slow();
     await page.goto(path);
 
     const total = await page.locator(reveal).count();

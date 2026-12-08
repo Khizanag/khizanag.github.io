@@ -47,3 +47,26 @@ test("the CV is not published", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
 });
+
+test("the home page routes each kind of enquiry to a labelled email", async ({ page }) => {
+  await page.goto("/");
+  const subjects = await page.locator("#work a.link-card").evaluateAll((anchors) =>
+    anchors.map((anchor) => new URL((anchor as HTMLAnchorElement).href).searchParams.get("subject")));
+  expect(subjects).toEqual(["Role: ", "Consulting: ", "Collaboration: "]);
+});
+
+test("open-source cards open in a new tab without handing over the opener", async ({ page }) => {
+  await page.goto("/");
+  const cards = await page.locator("#open-source a.link-card").evaluateAll((anchors) =>
+    anchors.map((anchor) => ({
+      href: (anchor as HTMLAnchorElement).href,
+      target: anchor.getAttribute("target"),
+      rel: anchor.getAttribute("rel") ?? "",
+    })));
+  expect(cards.length).toBeGreaterThan(0);
+  for (const card of cards) {
+    expect(new URL(card.href).protocol).toBe("https:");
+    expect(card.target).toBe("_blank");
+    expect(card.rel).toContain("noopener");
+  }
+});

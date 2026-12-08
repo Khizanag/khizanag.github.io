@@ -70,3 +70,11 @@ test("open-source cards open in a new tab without handing over the opener", asyn
     expect(card.rel).toContain("noopener");
   }
 });
+
+test("the home page describes its owner to search engines", async ({ page }) => {
+  await page.goto("/");
+  const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? "");
+  expect(person["@type"]).toBe("Person");
+  expect(person.name).toBe("Giga Khizanishvili");
+  expect(person.sameAs).toContain("https://github.com/Khizanag");
+});

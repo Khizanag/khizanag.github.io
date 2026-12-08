@@ -1234,7 +1234,7 @@ img, svg {
     background: var(--color-blue);
 }
 
-.presentations__grid {
+.card-grid {
     margin-top: 64px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1243,7 +1243,7 @@ img, svg {
     z-index: 1;
 }
 
-.pres-card {
+.link-card {
     display: flex;
     flex-direction: column;
     border-radius: var(--border-radius-card-lg);
@@ -1257,33 +1257,33 @@ img, svg {
     min-height: 340px;
 }
 
-.pres-card:hover {
+.link-card:hover {
     transform: scale(1.02);
     border-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ── Presentation card variants ─────────────── */
-.pres-card--cicd   { background: linear-gradient(160deg, #0a1e3e, #080d1f); }
-.pres-card--arch   { background: linear-gradient(160deg, #0a2e1e, #081a10); }
-.pres-card--github { background: linear-gradient(160deg, #1a1040, #0d0820); }
+/* ── Link card tones ─────────────────────── */
+.link-card--blue   { background: linear-gradient(160deg, #0a1e3e, #080d1f); }
+.link-card--green  { background: linear-gradient(160deg, #0a2e1e, #081a10); }
+.link-card--purple { background: linear-gradient(160deg, #1a1040, #0d0820); }
 
-.pres-card--cicd   .pres-card__glow     { background: var(--color-blue); }
-.pres-card--arch   .pres-card__glow     { background: var(--color-green); }
-.pres-card--github .pres-card__glow     { background: var(--color-purple); }
+.link-card--blue   .link-card__glow     { background: var(--color-blue); }
+.link-card--green  .link-card__glow     { background: var(--color-green); }
+.link-card--purple .link-card__glow     { background: var(--color-purple); }
 
-.pres-card--cicd   .pres-card__category { color: var(--color-blue); }
-.pres-card--arch   .pres-card__category { color: var(--color-green); }
-.pres-card--github .pres-card__category { color: var(--color-purple); }
+.link-card--blue   .link-card__category { color: var(--color-blue); }
+.link-card--green  .link-card__category { color: var(--color-green); }
+.link-card--purple .link-card__category { color: var(--color-purple); }
 
-.pres-card--cicd   .pres-card__arrow svg { stroke: var(--color-blue); }
-.pres-card--arch   .pres-card__arrow svg { stroke: var(--color-green); }
-.pres-card--github .pres-card__arrow svg { stroke: var(--color-purple); }
+.link-card--blue   .link-card__arrow svg { stroke: var(--color-blue); }
+.link-card--green  .link-card__arrow svg { stroke: var(--color-green); }
+.link-card--purple .link-card__arrow svg { stroke: var(--color-purple); }
 
-.pres-card--cicd:hover   .pres-card__arrow { background: var(--color-blue); }
-.pres-card--arch:hover   .pres-card__arrow { background: var(--color-green); }
-.pres-card--github:hover .pres-card__arrow { background: var(--color-purple); }
+.link-card--blue:hover   .link-card__arrow { background: var(--color-blue); }
+.link-card--green:hover  .link-card__arrow { background: var(--color-green); }
+.link-card--purple:hover .link-card__arrow { background: var(--color-purple); }
 
-.pres-card__glow {
+.link-card__glow {
     position: absolute;
     top: -80px;
     right: -80px;
@@ -1296,11 +1296,11 @@ img, svg {
     transition: opacity 0.5s;
 }
 
-.pres-card:hover .pres-card__glow {
+.link-card:hover .link-card__glow {
     opacity: 0.4;
 }
 
-.pres-card__number {
+.link-card__number {
     font-family: var(--font-display);
     font-size: 64px;
     font-weight: 800;
@@ -1313,7 +1313,7 @@ img, svg {
     z-index: 0;
 }
 
-.pres-card__category {
+.link-card__category {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
@@ -1324,7 +1324,7 @@ img, svg {
     z-index: 2;
 }
 
-.pres-card__title {
+.link-card__title {
     font-family: var(--font-display);
     font-size: 24px;
     font-weight: 700;
@@ -1336,7 +1336,7 @@ img, svg {
     z-index: 2;
 }
 
-.pres-card__desc {
+.link-card__desc {
     font-size: 14px;
     color: rgba(245, 245, 247, 0.5);
     line-height: 1.65;
@@ -1346,7 +1346,7 @@ img, svg {
     z-index: 2;
 }
 
-.pres-card__footer {
+.link-card__footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1355,14 +1355,14 @@ img, svg {
     z-index: 2;
 }
 
-.pres-card__date {
+.link-card__meta {
     font-family: var(--font-mono);
     font-size: 12px;
     color: rgba(255, 255, 255, 0.3);
     letter-spacing: 0.04em;
 }
 
-.pres-card__arrow {
+.link-card__arrow {
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -1373,7 +1373,7 @@ img, svg {
     transition: background 0.3s, transform 0.3s;
 }
 
-.pres-card__arrow svg {
+.link-card__arrow svg {
     width: 14px;
     height: 14px;
     stroke-width: 2;
@@ -1381,7 +1381,7 @@ img, svg {
     transition: transform 0.3s;
 }
 
-.pres-card:hover .pres-card__arrow svg {
+.link-card:hover .link-card__arrow svg {
     stroke: var(--color-black);
     transform: translateX(2px);
 }
@@ -1574,7 +1574,7 @@ img, svg {
     .skills__grid           { grid-template-columns: 1fr 1fr; }
     .achievements__grid     { grid-template-columns: 1fr 1fr; }
     .education__grid        { grid-template-columns: 1fr; }
-    .presentations__grid    { grid-template-columns: 1fr 1fr; }
+    .card-grid              { grid-template-columns: 1fr 1fr; }
     .hero__metrics          { gap: 32px; }
 }
 
@@ -1653,10 +1653,10 @@ img, svg {
     .project-card .project-card__title { font-size: 26px; }
 
     .achievements__grid  { grid-template-columns: 1fr; }
-    .presentations__grid { grid-template-columns: 1fr; }
-    .pres-card           { padding: 32px 28px; min-height: 280px; }
-    .pres-card__title    { font-size: 20px; }
-    .pres-card__number   { font-size: 48px; }
+    .card-grid           { grid-template-columns: 1fr; }
+    .link-card           { padding: 32px 28px; min-height: 280px; }
+    .link-card__title    { font-size: 20px; }
+    .link-card__number   { font-size: 48px; }
 
     .contact__grid       { flex-direction: column; align-items: center; }
     .contact__languages  { flex-direction: column; align-items: center; gap: 12px; }

@@ -51,6 +51,7 @@
                 <li><a href="#about" class="nav__link">About</a></li>
                 <li><a href="#experience" class="nav__link">Experience</a></li>
                 <li><a href="#skills" class="nav__link">Skills</a></li>
+                <li><a href="#work" class="nav__link">Work with me</a></li>
                 <li class="nav__dropdown">
                     <button class="nav__link nav__dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
                         More
@@ -101,11 +102,12 @@
      HERO
      ========================================== -->
 <section class="hero" id="hero" aria-label="Introduction">
+    <p class="status-badge hero__status"><span class="live-dot" aria-hidden="true"></span>Open to new roles &amp; projects</p>
     <p class="hero__eyebrow">Senior iOS Architect</p>
     <h1 class="hero__title">Giga<br><span class="hero__title-gradient">Khizanishvili.</span></h1>
     <p class="hero__subtitle">Architecting iOS platforms that scale — remotely. Over six years in regulated fintech and high-traffic consumer products, owning iOS architecture across 8 teams and shipping to millions of users.</p>
     <div class="hero__actions">
-        <a href="#contact" class="btn btn--filled">Get in Touch</a>
+        <a href="#work" class="btn btn--filled">Work with me</a>
         <a href="#experience" class="btn btn--ghost">See My Work <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3l7 7-7 7"/></svg></a>
     </div>
     <div class="hero__metrics" role="list" aria-label="Key metrics">
@@ -489,13 +491,59 @@
 </section>
 
 <!-- ==========================================
+     WORK WITH ME
+     ========================================== -->
+<section class="work" id="work" aria-labelledby="work-heading">
+    <div class="container">
+        <p class="section-eyebrow rv">Work with me</p>
+        <h2 class="section-headline rv rv--d1" id="work-heading">Three ways<br>to work together.</h2>
+        <p class="section-desc rv rv--d2">Based in Tbilisi (UTC+4), with full overlap with European business hours and with US East Coast mornings. Pick the door that fits — the email arrives already labelled.</p>
+        <div class="card-grid">
+            <a href="mailto:giga.khizanishvili@gmail.com?subject=Role%3A%20" class="link-card link-card--blue rv">
+                <div class="link-card__glow"></div>
+                <span class="link-card__number">01</span>
+                <span class="link-card__category">Hire</span>
+                <h3 class="link-card__title">Full-time, remote</h3>
+                <p class="link-card__desc">iOS architecture, platform engineering and senior iOS roles with teams in the US and Europe — through an EOR such as Deel or Remote.com, or as an independent contractor. CV on request.</p>
+                <div class="link-card__footer">
+                    <span class="link-card__meta">Email about a role</span>
+                    <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="mailto:giga.khizanishvili@gmail.com?subject=Consulting%3A%20" class="link-card link-card--green rv rv--d1">
+                <div class="link-card__glow"></div>
+                <span class="link-card__number">02</span>
+                <span class="link-card__category">Consult</span>
+                <h3 class="link-card__title">Architecture consulting</h3>
+                <p class="link-card__desc">Architecture reviews, SwiftUI and Swift 6 migrations, design systems, and testing and CI/CD strategy — the work I lead every day, scoped to your team and timeline.</p>
+                <div class="link-card__footer">
+                    <span class="link-card__meta">Email about a project</span>
+                    <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="mailto:giga.khizanishvili@gmail.com?subject=Collaboration%3A%20" class="link-card link-card--purple rv rv--d2">
+                <div class="link-card__glow"></div>
+                <span class="link-card__number">03</span>
+                <span class="link-card__category">Collaborate</span>
+                <h3 class="link-card__title">Build something together</h3>
+                <p class="link-card__desc">Open source, early-stage products that need a mobile architect, talks, podcasts and mentoring. If it is interesting, I want to hear about it.</p>
+                <div class="link-card__footer">
+                    <span class="link-card__meta">Email an idea</span>
+                    <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
      CONTACT
      ========================================== -->
 <section class="contact" id="contact" aria-labelledby="contact-heading">
     <div class="container">
         <p class="section-eyebrow rv">Contact</p>
         <h2 class="section-headline rv rv--d1" id="contact-heading">Let's build<br>something great.</h2>
-        <p class="section-desc rv rv--d2">Open to iOS architecture, platform engineering, and remote roles. Available via EOR (Deel, Remote.com) or as an independent contractor. Happy to send my CV on request. Full overlap with EU business hours.</p>
+        <p class="section-desc rv rv--d2">Email reaches me fastest. My code lives on GitHub and my career history on LinkedIn.</p>
         <div class="contact__grid rv rv--d3">
             <a href="mailto:giga.khizanishvili@gmail.com" class="contact__pill contact__pill--primary">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -543,6 +591,6 @@
 <script src="js/shared/fullscreen.js"></script>
 <script src="js/shared/theme-toggle.js"></script>
 <script src="js/shared/scroll-top.js"></script>
-<script src="js/shared/keyboard-nav.js" data-sections="hero,about,experience,projects,skills,achievements,education,presentations,contact"></script>
+<script src="js/shared/keyboard-nav.js" data-sections="hero,about,experience,projects,skills,achievements,education,presentations,work,contact"></script>
 </body>
 </html>

@@ -302,6 +302,13 @@ img, svg {
     animation: fade-up 1s var(--ease-out-expo) forwards 0.3s;
 }
 
+.hero__status {
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fade-up 1s var(--ease-out-expo) forwards 0.15s;
+}
+
 .hero__title {
     font-family: var(--font-display);
     font-size: clamp(48px, 8vw, 96px);
@@ -1424,6 +1431,20 @@ img, svg {
 }
 
 /* ============================================
+   WORK WITH ME
+   ============================================ */
+.work {
+    background: var(--color-black);
+    padding: var(--section-padding) 24px;
+    color: var(--color-gray-50);
+    position: relative;
+}
+
+.work .section-eyebrow  { color: var(--color-blue); }
+.work .section-headline { color: var(--color-gray-50); }
+.work .section-desc     { color: var(--color-gray-500); }
+
+/* ============================================
    CONTACT
    ============================================ */
 .contact {
@@ -1589,6 +1610,7 @@ img, svg {
     .achievements,
     .education,
     .presentations,
+    .work,
     .contact {
         padding: var(--section-padding-mobile) 20px;
     }
@@ -1671,7 +1693,7 @@ img, svg {
     .hero { min-height: auto; padding: 40px 24px; }
     .rv { opacity: 1; transform: none; }
     body { background: #fff; color: #000; }
-    .hero, .projects, .achievements, .presentations, .contact, .footer {
+    .hero, .projects, .achievements, .presentations, .work, .contact, .footer {
         background: #fff;
         color: #000;
     }

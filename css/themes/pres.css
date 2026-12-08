@@ -1174,6 +1174,12 @@ footer,
 }
 .theme-light .ach-card__year { color: #0071e3; }
 
+/* Project and link cards keep their dark gradients in light mode, so their text stays light */
+.theme-light .project-card__title,
+.theme-light .project-card__stat-value,
+.theme-light .link-card,
+.theme-light .link-card__title { color: #f5f5f7; }
+
 .theme-light .presentations .section-eyebrow { color: #0071e3; }
 .theme-light .presentations .section-headline { color: #1d1d1f; }
 .theme-light .presentations .section-desc { color: #6e6e73; }

@@ -165,21 +165,7 @@ main {
 }
 
 .pj-hero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-blue);
-    background: var(--color-blue-a10);
-    border: 1px solid var(--color-blue-a25);
-    border-radius: var(--border-radius-pill);
-    padding: 7px 18px;
     margin-bottom: 28px;
-    position: relative;
 }
 
 .pj-hero__title {
@@ -258,23 +244,6 @@ main {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     white-space: nowrap;
-}
-
-/* Pulsing "live" dot */
-.pj-live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-blue);
-    box-shadow: 0 0 0 0 var(--color-blue-a30);
-    animation: pj-pulse 2s ease-out infinite;
-    flex: none;
-}
-
-@keyframes pj-pulse {
-    0%   { box-shadow: 0 0 0 0 var(--color-blue-a30); }
-    70%  { box-shadow: 0 0 0 8px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 /* ============================================

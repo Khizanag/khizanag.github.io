@@ -1660,6 +1660,7 @@ img, svg {
         justify-content: center;
     }
 
+    .hero__title         { font-size: 9vw; }
     .hero__scroll        { display: none; }
     .hero__actions       { flex-direction: column; }
     .skills__grid        { grid-template-columns: 1fr; }

@@ -421,6 +421,7 @@ footer,
 .projects,
 .achievements,
 .presentations,
+.open-source,
 .work,
 .contact {
     background: #05080f;
@@ -454,9 +455,12 @@ footer,
 .presentations .section-headline { color: #e8edf5; }
 .presentations .section-desc { color: #5a6a82; }
 
-/* Work with me */
+/* Open source + work with me */
+.open-source .section-eyebrow,
 .work .section-eyebrow { color: #00ff88; }
+.open-source .section-headline,
 .work .section-headline { color: #e8edf5; }
+.open-source .section-desc,
 .work .section-desc { color: #5a6a82; }
 
 /* Contact */
@@ -1153,6 +1157,7 @@ footer,
 .theme-light .projects,
 .theme-light .achievements,
 .theme-light .presentations,
+.theme-light .open-source,
 .theme-light .work,
 .theme-light .contact { background: #ffffff; }
 
@@ -1184,8 +1189,11 @@ footer,
 .theme-light .presentations .section-headline { color: #1d1d1f; }
 .theme-light .presentations .section-desc { color: #6e6e73; }
 
+.theme-light .open-source .section-eyebrow,
 .theme-light .work .section-eyebrow { color: #0071e3; }
+.theme-light .open-source .section-headline,
 .theme-light .work .section-headline { color: #1d1d1f; }
+.theme-light .open-source .section-desc,
 .theme-light .work .section-desc { color: #6e6e73; }
 
 .theme-light .contact .section-eyebrow { color: #0071e3; }

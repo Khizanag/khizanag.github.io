@@ -1431,8 +1431,9 @@ img, svg {
 }
 
 /* ============================================
-   WORK WITH ME
+   OPEN SOURCE + WORK WITH ME
    ============================================ */
+.open-source,
 .work {
     background: var(--color-black);
     padding: var(--section-padding) 24px;
@@ -1440,8 +1441,11 @@ img, svg {
     position: relative;
 }
 
+.open-source .section-eyebrow,
 .work .section-eyebrow  { color: var(--color-blue); }
+.open-source .section-headline,
 .work .section-headline { color: var(--color-gray-50); }
+.open-source .section-desc,
 .work .section-desc     { color: var(--color-gray-500); }
 
 /* ============================================
@@ -1610,6 +1614,7 @@ img, svg {
     .achievements,
     .education,
     .presentations,
+    .open-source,
     .work,
     .contact {
         padding: var(--section-padding-mobile) 20px;
@@ -1694,7 +1699,7 @@ img, svg {
     .hero { min-height: auto; padding: 40px 24px; }
     .rv { opacity: 1; transform: none; }
     body { background: #fff; color: #000; }
-    .hero, .projects, .achievements, .presentations, .work, .contact, .footer {
+    .hero, .projects, .achievements, .presentations, .open-source, .work, .contact, .footer {
         background: #fff;
         color: #000;
     }

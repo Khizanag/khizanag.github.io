@@ -242,7 +242,7 @@
                     <div class="highlight"><div class="highlight__icon" aria-hidden="true">🏗️</div><h3 class="highlight__title">Architecture at Scale</h3><p class="highlight__desc">Leading iOS decisions across 8 product teams</p></div>
                     <div class="highlight"><div class="highlight__icon" aria-hidden="true">🎨</div><h3 class="highlight__title">Design Systems</h3><p class="highlight__desc">SwiftUI system used by ~100 devs across 3 companies</p></div>
                     <div class="highlight"><div class="highlight__icon" aria-hidden="true">🧪</div><h3 class="highlight__title">Testing Champion</h3><p class="highlight__desc">90%+ coverage via unit, UI, snapshot &amp; contract tests</p></div>
-                    <div class="highlight"><div class="highlight__icon" aria-hidden="true">🚀</div><h3 class="highlight__title">CI/CD Mastery</h3><p class="highlight__desc">Release cycle cut from 2 weeks to 3 days</p></div>
+                    <div class="highlight"><div class="highlight__icon" aria-hidden="true">🚀</div><h3 class="highlight__title">CI/CD Mastery</h3><p class="highlight__desc">Releases from more than a month apart to weekly</p></div>
                 </div>
             </div>
         </div>
@@ -277,7 +277,7 @@
                                 <li>Architected an enterprise design system in SwiftUI adopted by ~100 developers across 3 companies, with VoiceOver, Dynamic Type and WCAG compliance and snapshot tests guarding every component against visual regression</li>
                                 <li>Led the migration to SwiftUI and Swift 6 structured concurrency module by module while 8 teams shipped in parallel: 100% adoption, zero production regressions</li>
                                 <li>Established the testing pyramid of unit, UI, snapshot and contract tests and enforced 90%+ coverage through a CI quality gate with SwiftLint rules and coverage thresholds</li>
-                                <li>Built CI/CD on Bitrise and Fastlane with automated builds, tests and App Store deployment, cutting the release cycle from 2 weeks to 3 days</li>
+                                <li>Built CI/CD on Bitrise and Fastlane with automated builds, tests and App Store deployment, taking releases from more than a month apart to weekly</li>
                                 <li>Coach engineers through architecture workshops, 1-on-1 mentoring and code review, and authored the iOS onboarding documentation</li>
                             </ul>
                         </div>
@@ -429,14 +429,14 @@
         <h2 class="section-headline rv rv--d1" id="open-source-heading">Built in<br>the open.</h2>
         <p class="section-desc rv rv--d2">Public code and live products from my own time &mdash; read the code, try the apps, judge the work.</p>
         <div class="card-grid">
-            <a href="https://swiftpackageindex.com/Khizanag/MVIKit" target="_blank" rel="noopener noreferrer" class="link-card link-card--blue rv">
+            <a href="https://github.com/Khizanag/MVIKit" target="_blank" rel="noopener noreferrer" class="link-card link-card--blue rv">
                 <div class="link-card__glow"></div>
                 <span class="link-card__number">01</span>
                 <span class="link-card__category">Swift Package</span>
                 <h3 class="link-card__title">MVIKit</h3>
-                <p class="link-card__desc">Model-View-Intent for SwiftUI in about 270 lines: a pure reducer, effects as data and an @Observable store. Swift 6, zero dependencies.</p>
+                <p class="link-card__desc">Model-View-Intent for SwiftUI in about 270 lines: a pure reducer, effects as data and an @Observable store. Swift 6, zero dependencies, listed on the Swift Package Index.</p>
                 <div class="link-card__footer">
-                    <span class="link-card__meta">Swift Package Index<span class="sr-only"> (opens in new tab)</span></span>
+                    <span class="link-card__meta">GitHub<span class="sr-only"> (opens in new tab)</span></span>
                     <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                 </div>
             </a>
@@ -445,7 +445,40 @@
                 <span class="link-card__number">02</span>
                 <span class="link-card__category">Reference App</span>
                 <h3 class="link-card__title">Cinematic</h3>
-                <p class="link-card__desc">A complete, documented SwiftUI movie app showing MVI and Clean Architecture working together: modular packages, typed throws and a full test suite.</p>
+                <p class="link-card__desc">A complete, documented SwiftUI movie app built on MVIKit, showing MVI and Clean Architecture working together: five layered Swift packages, typed throws and tests at every seam.</p>
+                <div class="link-card__footer">
+                    <span class="link-card__meta">GitHub<span class="sr-only"> (opens in new tab)</span></span>
+                    <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="https://github.com/Khizanag/Geografy-iOS" target="_blank" rel="noopener noreferrer" class="link-card link-card--purple rv rv--d2">
+                <div class="link-card__glow"></div>
+                <span class="link-card__number">03</span>
+                <span class="link-card__category">App &middot; iPhone, iPad, Mac, Apple TV</span>
+                <h3 class="link-card__title">Geografy</h3>
+                <p class="link-card__desc">A geography learning app with interactive maps, quizzes and a travel tracker. About 78,000 lines of Swift split into 11 local Swift packages (5 core, 6 feature), with SwiftData, Game Center, widgets and Swift Testing.</p>
+                <div class="link-card__footer">
+                    <span class="link-card__meta">GitHub<span class="sr-only"> (opens in new tab)</span></span>
+                    <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="https://github.com/Khizanag/SwiftUIShowroom" target="_blank" rel="noopener noreferrer" class="link-card link-card--blue rv">
+                <div class="link-card__glow"></div>
+                <span class="link-card__number">04</span>
+                <span class="link-card__category">Reference &middot; Multiplatform</span>
+                <h3 class="link-card__title">SwiftUIShowroom</h3>
+                <p class="link-card__desc">307 live showcases of native SwiftUI components across 14 categories: change every property, see every state, and copy the generated code.</p>
+                <div class="link-card__footer">
+                    <span class="link-card__meta">GitHub<span class="sr-only"> (opens in new tab)</span></span>
+                    <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </a>
+            <a href="https://github.com/Khizanag/HatGame-iOS" target="_blank" rel="noopener noreferrer" class="link-card link-card--green rv rv--d1">
+                <div class="link-card__glow"></div>
+                <span class="link-card__number">05</span>
+                <span class="link-card__category">Game &middot; iPhone</span>
+                <h3 class="link-card__title">Hat Game</h3>
+                <p class="link-card__desc">A SwiftUI party game with three play modes: pass-and-play, online rooms synced through Firebase Realtime Database, and same-Wi-Fi play over MultipeerConnectivity.</p>
                 <div class="link-card__footer">
                     <span class="link-card__meta">GitHub<span class="sr-only"> (opens in new tab)</span></span>
                     <span class="link-card__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
@@ -453,7 +486,7 @@
             </a>
             <a href="https://github.com/Khizanag/app-store-review-kit" target="_blank" rel="noopener noreferrer" class="link-card link-card--purple rv rv--d2">
                 <div class="link-card__glow"></div>
-                <span class="link-card__number">03</span>
+                <span class="link-card__number">06</span>
                 <span class="link-card__category">Open Rulebook</span>
                 <h3 class="link-card__title">app-store-review-kit</h3>
                 <p class="link-card__desc">A machine-readable rulebook of Apple&rsquo;s App Review Guidelines, with a coverage map and tools to check an app before you submit.</p>
@@ -464,7 +497,7 @@
             </a>
             <a href="https://interview-lab-khizanag.web.app/" target="_blank" rel="noopener noreferrer" class="link-card link-card--blue rv">
                 <div class="link-card__glow"></div>
-                <span class="link-card__number">04</span>
+                <span class="link-card__number">07</span>
                 <span class="link-card__category">Web App</span>
                 <h3 class="link-card__title">Interview Lab</h3>
                 <p class="link-card__desc">Adaptive technical interviews that end in a 0&ndash;100 score with a confidence interval.</p>
@@ -475,7 +508,7 @@
             </a>
             <a href="https://what-where-when-e7f71.web.app" target="_blank" rel="noopener noreferrer" class="link-card link-card--green rv rv--d1">
                 <div class="link-card__glow"></div>
-                <span class="link-card__number">05</span>
+                <span class="link-card__number">08</span>
                 <span class="link-card__category">Beta &middot; iPhone, Mac, Web</span>
                 <h3 class="link-card__title">What? Where? When?</h3>
                 <p class="link-card__desc">A study app for the Georgian quiz game &laquo;რა? სად? როდის?&raquo;, on iPhone, Mac and the web.</p>
@@ -486,7 +519,7 @@
             </a>
             <a href="https://github.com/Khizanag/iOS-Toolkit" target="_blank" rel="noopener noreferrer" class="link-card link-card--purple rv rv--d2">
                 <div class="link-card__glow"></div>
-                <span class="link-card__number">06</span>
+                <span class="link-card__number">09</span>
                 <span class="link-card__category">Tooling</span>
                 <h3 class="link-card__title">iOS-Toolkit</h3>
                 <p class="link-card__desc">A shared SwiftLint base config and machine-wide git hooks for iOS apps, referenced by release tag.</p>

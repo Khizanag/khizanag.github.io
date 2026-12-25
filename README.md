@@ -9,6 +9,7 @@ Personal portfolio and resume site for Giga Khizanishvili, deployed to [khizanag
 - [iOS Mastery Roadmap](roadmap.html) — knowledge map for senior iOS developers
 - [PSD Study Hub](psd.html) — Professional Scrum Developer certification study tool
 - [Projects](projects.html) — every side project with its status, plan, and live commit activity
+- [Case study: SwiftUI and Swift 6 migration](case-studies/swift-6-migration.html) — the problem, decision, and result
 - [Not found](404.html) — custom 404 page for unknown URLs
 - [Presentations](https://khizanag.github.io/presentations/) — scroll-based tech-talk decks, built from `src/presentations/`
 

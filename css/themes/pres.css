@@ -1181,6 +1181,7 @@ footer,
 
 /* Project and link cards keep their dark gradients in light mode, so their text stays light */
 .theme-light .project-card__title,
+.theme-light .project-card__link,
 .theme-light .project-card__stat-value,
 .theme-light .link-card,
 .theme-light .link-card__title { color: #f5f5f7; }

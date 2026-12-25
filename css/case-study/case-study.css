@@ -1,0 +1,81 @@
+/* ============================================
+   CASE STUDY — one engineering decision, told as proof
+   Pair with css/legal/legal.css, which owns the prose column,
+   summary, lists and headings, and css/portfolio/portfolio.css,
+   which owns the metrics and buttons.
+   ============================================ */
+
+/* Arrow-key navigation lands on a section's top edge, so the clearance
+   for the fixed nav has to be inside the section, not a margin above it */
+.case-study .legal__section {
+    margin-bottom: 0;
+    padding-top: calc(var(--nav-height) + 8px);
+}
+
+.case-study .legal__header {
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+}
+
+.case-study .legal__summary {
+    margin-bottom: 0;
+}
+
+.case-study .hero__metrics {
+    justify-content: space-between;
+    margin-top: 40px;
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+.case-study__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.case-study .legal__section a.btn {
+    border-bottom: none;
+}
+
+.case-study .legal__section a.btn--filled {
+    color: var(--color-black);
+}
+
+/* ============================================
+   DRAFT GAP — a fact only the author can supply.
+   The smoke suite fails while one is on the page, so a draft never deploys.
+   ============================================ */
+.draft-gap {
+    margin: 24px 0;
+    padding: 20px 24px;
+    border: 1px dashed var(--color-orange);
+    border-radius: 16px;
+}
+
+.draft-gap__label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+    .case-study {
+        padding-top: 96px;
+    }
+
+    .case-study .hero__metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}

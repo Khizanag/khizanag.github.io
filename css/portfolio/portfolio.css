@@ -980,6 +980,51 @@ img, svg {
     letter-spacing: 0.02em;
 }
 
+.project-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: 24px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-gray-50);
+    text-decoration: none;
+}
+
+/* Stretches the link over the whole card */
+.project-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: var(--border-radius-card-lg);
+}
+
+.project-card__link:focus-visible {
+    outline: none;
+}
+
+.project-card__link:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+.project-card__link svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s;
+}
+
+.project-card:hover .project-card__link svg {
+    transform: translateX(3px);
+}
+
 .project-card__stats {
     display: flex;
     gap: 32px;

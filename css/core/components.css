@@ -161,6 +161,7 @@
 
 .rm-footer__link {
     font-size: 13px;
+    text-decoration: none;
     color: var(--color-gray-400);
     transition: color 0.3s;
 }

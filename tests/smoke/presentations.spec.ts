@@ -79,8 +79,15 @@ test("the presentations home moves between sections with the arrow keys", async 
     });
   expect(await decksOffset()).toBeGreaterThan(0);
 
+  // The page ignores arrow keys until scrollend, which can come after the decks are in place
+  const scroll = await page.evaluateHandle(() => ({
+    ended: new Promise<void>((resolve) => {
+      window.addEventListener("scrollend", () => resolve(), { once: true });
+    }),
+  }));
   await page.keyboard.press("ArrowRight");
   await expect.poll(decksOffset, { timeout: SETTLE_TIMEOUT }).toBeLessThanOrEqual(TOLERANCE);
+  await scroll.evaluate(({ ended }) => ended);
 
   await page.keyboard.press("ArrowLeft");
   const scrollY = () => page.evaluate(() => window.scrollY);

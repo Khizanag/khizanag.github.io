@@ -1,11 +1,13 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures.ts";
 
-const SETTLE_TIMEOUT = 10_000;
+// Past the 800 ms scroll in keyboard-nav.js, short of its 1300 ms fallback
+const SCROLL_TIME = 1_000;
 const TOLERANCE = 2;
 
 for (const path of ["/jobs", "/roadmap", "/projects", "/case-studies/swift-6-migration"]) {
   test(`${path} moves between sections with the arrow keys`, async ({ page }) => {
+    await page.clock.install();
     await page.goto(path);
 
     const tops = await page.evaluate(() => {
@@ -18,26 +20,22 @@ for (const path of ["/jobs", "/roadmap", "/projects", "/case-studies/swift-6-mig
     expect(tops).toHaveLength(2);
     expect(tops[1]).toBeGreaterThan(tops[0]);
 
-    const distanceTo = (top: number) => page.evaluate((y) => Math.abs(window.scrollY - y), top);
+    // On the real clock a stalled runner can swallow a key or trip the fallback mid-scroll
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
 
-    await page.keyboard.press("ArrowRight");
-    await expect.poll(() => distanceTo(tops[1]), { timeout: SETTLE_TIMEOUT }).toBeLessThanOrEqual(TOLERANCE);
-    // The eased scroll spends its last frames within the tolerance; a key pressed before it ends is ignored
-    await waitForScrollToStop(page);
+    await pressAndScroll(page, "ArrowRight");
+    expect(await distanceTo(page, tops[1])).toBeLessThanOrEqual(TOLERANCE);
 
-    await page.keyboard.press("ArrowLeft");
-    await expect.poll(() => distanceTo(tops[0]), { timeout: SETTLE_TIMEOUT }).toBeLessThanOrEqual(TOLERANCE);
+    await pressAndScroll(page, "ArrowLeft");
+    expect(await distanceTo(page, tops[0])).toBeLessThanOrEqual(TOLERANCE);
   });
 }
 
-async function waitForScrollToStop(page: Page) {
-  await page.waitForFunction(
-    () =>
-      new Promise<boolean>((resolve) => {
-        const start = window.scrollY;
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve(window.scrollY === start)));
-      }),
-    undefined,
-    { timeout: SETTLE_TIMEOUT },
-  );
+async function pressAndScroll(page: Page, key: "ArrowLeft" | "ArrowRight") {
+  await page.keyboard.press(key);
+  await page.clock.runFor(SCROLL_TIME);
+}
+
+function distanceTo(page: Page, top: number) {
+  return page.evaluate((y) => Math.abs(window.scrollY - y), top);
 }

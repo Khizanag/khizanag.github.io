@@ -24,7 +24,6 @@
 
     var navIndex = 0;
     var navLock = false;
-    var lockTimeout = null;
     var animId = null;
     // Where the last arrow-key scroll came to rest. Until the reader scrolls away from it, the section the
     // keys chose stays current: a short section can leave the next one's top inside the reference line.
@@ -96,7 +95,6 @@
                 animId = null;
                 html.style.scrollBehavior = prevBehavior;
                 navLock = false;
-                clearTimeout(lockTimeout);
                 settledY = window.scrollY;
             }
         }
@@ -125,21 +123,15 @@
 
         if (next === navIndex) return;
 
-        // Commit target index before scrolling starts
+        var target = document.getElementById(sectionIds[next]);
+        if (!target) return;
+
+        // Commit target index before scrolling starts. The scroll releases the lock itself: a stalled or hidden
+        // page pauses its frames and finishes them later, so a timeout would only interrupt it.
         navIndex = next;
         navLock = true;
 
-        // Fallback: clear lock if animation doesn't finish
-        lockTimeout = setTimeout(function () {
-            navLock = false;
-            document.documentElement.style.scrollBehavior = '';
-            navIndex = resolveCurrentIndex();
-        }, SCROLL_DURATION + 500);
-
-        var target = document.getElementById(sectionIds[next]);
-        if (target) {
-            var targetY = target.getBoundingClientRect().top + window.scrollY;
-            smoothScrollTo(targetY, SCROLL_DURATION);
-        }
+        var targetY = target.getBoundingClientRect().top + window.scrollY;
+        smoothScrollTo(targetY, SCROLL_DURATION);
     });
 })();
